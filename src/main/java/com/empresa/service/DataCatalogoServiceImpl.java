@@ -8,14 +8,13 @@ import org.springframework.stereotype.Service;
 import com.empresa.entity.DataCatalogo;
 import com.empresa.repository.DataCatalogoRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class DataCatalogoServiceImpl implements DataCatalogoService {
 
-    private final DataCatalogoRepository repository;
-
-    DataCatalogoServiceImpl(DataCatalogoRepository repository) {
-        this.repository = repository;
-    }
+	private final DataCatalogoRepository repository;
 
     @Override
     public List<DataCatalogo> listarTodos() {

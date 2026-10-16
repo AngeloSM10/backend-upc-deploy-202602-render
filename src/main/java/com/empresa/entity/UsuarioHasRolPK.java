@@ -11,7 +11,9 @@ import java.io.Serializable;
 @Embeddable
 public class UsuarioHasRolPK implements Serializable {
 
-    @Column(name = "idUsuario")
+    private static final long serialVersionUID = 1L;
+
+	@Column(name = "idUsuario")
     private Integer idUsuario;
 
     @Column(name = "idRol")
