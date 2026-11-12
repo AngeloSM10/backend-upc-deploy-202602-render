@@ -38,7 +38,7 @@ CREATE TABLE `catalogo` (
 
 LOCK TABLES `catalogo` WRITE;
 /*!40000 ALTER TABLE `catalogo` DISABLE KEYS */;
-INSERT INTO `catalogo` VALUES (1,'Estado Mesa','1'),(2,'Categoría Plato','1'),(3,'Estado Pedido','1'),(4,'Método Pago','1'),(5,'Turno Trabajo','1');
+INSERT INTO `catalogo` VALUES (1,'Estado Mesa','1'),(2,'Categoría Plato','1'),(3,'Estado Pedido','1'),(4,'Método Pago','1'),(5,'Unidad de Medida','1');
 /*!40000 ALTER TABLE `catalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -57,7 +57,7 @@ CREATE TABLE `datacatalogo` (
   PRIMARY KEY (`idDataCatalogo`),
   KEY `idCatalogo` (`idCatalogo`),
   CONSTRAINT `datacatalogo_ibfk_1` FOREIGN KEY (`idCatalogo`) REFERENCES `catalogo` (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -66,7 +66,7 @@ CREATE TABLE `datacatalogo` (
 
 LOCK TABLES `datacatalogo` WRITE;
 /*!40000 ALTER TABLE `datacatalogo` DISABLE KEYS */;
-INSERT INTO `datacatalogo` VALUES (1,'Disponible','1',1),(2,'Ocupada','1',1),(3,'Reservada','1',1),(4,'Entradas','1',2),(5,'Platos de Fondo','1',2),(6,'Bebidas','1',2),(7,'En Proceso','1',3),(8,'Servido','1',3),(9,'Pagado','1',3);
+INSERT INTO `datacatalogo` VALUES (1,'Disponible','1',1),(2,'Ocupada','1',1),(3,'Reservada','1',1),(4,'Entradas','1',2),(5,'Platos de Fondo','1',2),(6,'Bebidas','1',2),(7,'En Proceso','1',3),(8,'Servido','1',3),(9,'Pagado','1',3),(10,'Efectivo','1',4),(11,'Tarjeta Crédito/Débito','1',4),(12,'Yape','1',4),(13,'Plin','1',4),(14,'Transferencia','1',4),(15,'Unidad (und)','1',5),(16,'Kilogramo (kg)','1',5),(17,'Gramo (g)','1',5),(18,'Litro (L)','1',5),(19,'Mililitro (ml)','1',5);
 /*!40000 ALTER TABLE `datacatalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -100,6 +100,35 @@ LOCK TABLES `detalle_pedido` WRITE;
 /*!40000 ALTER TABLE `detalle_pedido` DISABLE KEYS */;
 INSERT INTO `detalle_pedido` VALUES (1,1,1,1,38.00,38.00),(2,1,3,1,45.00,45.00),(3,2,2,1,22.00,22.00),(4,2,1,1,38.00,38.00),(5,3,4,2,42.00,84.00);
 /*!40000 ALTER TABLE `detalle_pedido` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ingrediente`
+--
+
+DROP TABLE IF EXISTS `ingrediente`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ingrediente` (
+  `idIngrediente` int NOT NULL AUTO_INCREMENT,
+  `idUnidadMedida` int NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `stockActual` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `stockMinimo` decimal(10,2) NOT NULL DEFAULT '5.00',
+  PRIMARY KEY (`idIngrediente`),
+  KEY `idUnidadMedida` (`idUnidadMedida`),
+  CONSTRAINT `ingrediente_ibfk_1` FOREIGN KEY (`idUnidadMedida`) REFERENCES `datacatalogo` (`idDataCatalogo`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ingrediente`
+--
+
+LOCK TABLES `ingrediente` WRITE;
+/*!40000 ALTER TABLE `ingrediente` DISABLE KEYS */;
+INSERT INTO `ingrediente` VALUES (1,16,'Pescado Corvina / Perico',15.00,5.00),(2,17,'Limón Sutil',500.00,100.00),(3,16,'Carne de Res (Lomo)',20.00,6.00),(4,16,'Arroz Extra',50.00,15.00),(5,18,'Maíz Morado',30.00,10.00);
+/*!40000 ALTER TABLE `ingrediente` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -252,6 +281,40 @@ INSERT INTO `plato` VALUES (1,4,'ENT-01','Cebiche Clásico',38.00,'1'),(2,4,'ENT
 UNLOCK TABLES;
 
 --
+-- Table structure for table `reserva`
+--
+
+DROP TABLE IF EXISTS `reserva`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `reserva` (
+  `idReserva` int NOT NULL AUTO_INCREMENT,
+  `idUsuario` int NOT NULL,
+  `idMesa` int NOT NULL,
+  `idEstadoReserva` int NOT NULL,
+  `fechaReserva` datetime NOT NULL,
+  `numeroPersonas` int NOT NULL,
+  PRIMARY KEY (`idReserva`),
+  KEY `idUsuario` (`idUsuario`),
+  KEY `idMesa` (`idMesa`),
+  KEY `idEstadoReserva` (`idEstadoReserva`),
+  CONSTRAINT `reserva_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuario` (`idUsuario`),
+  CONSTRAINT `reserva_ibfk_2` FOREIGN KEY (`idMesa`) REFERENCES `mesa` (`idMesa`),
+  CONSTRAINT `reserva_ibfk_3` FOREIGN KEY (`idEstadoReserva`) REFERENCES `datacatalogo` (`idDataCatalogo`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `reserva`
+--
+
+LOCK TABLES `reserva` WRITE;
+/*!40000 ALTER TABLE `reserva` DISABLE KEYS */;
+INSERT INTO `reserva` VALUES (1,5,3,1,'2026-03-20 20:00:00',6),(2,4,1,2,'2026-03-21 13:30:00',2),(3,2,2,1,'2026-03-22 21:00:00',4),(4,3,5,3,'2026-03-23 14:00:00',8),(5,1,4,1,'2026-03-24 19:30:00',4);
+/*!40000 ALTER TABLE `reserva` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `rol`
 --
 
@@ -369,4 +432,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-16 11:45:15
+-- Dump completed on 2026-11-12  0:01:14
