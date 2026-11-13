@@ -16,11 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.empresa.entity.Mesero;
 import com.empresa.service.MeseroService;
 
+import com.empresa.util.AppSettings;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/url/mesero")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
 @RequiredArgsConstructor
 public class MeseroController {
 

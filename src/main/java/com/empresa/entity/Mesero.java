@@ -1,5 +1,7 @@
 package com.empresa.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -15,6 +17,8 @@ public class Mesero {
     @Column(name = "idMesero")
     private Integer idMesero;
 
+    // "password" se ignora para no exponer el hash en las respuestas JSON
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler", "password" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUsuario", nullable = false)
     private Usuario usuario;

@@ -1,5 +1,7 @@
 package com.empresa.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -15,6 +17,7 @@ public class Mesa {
     @Column(name = "idMesa")
     private Integer idMesa;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEstadoMesa", nullable = false)
     private DataCatalogo estadoMesa;

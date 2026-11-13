@@ -1,6 +1,8 @@
 package com.empresa.entity;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -22,19 +24,23 @@ public class Reserva {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idReserva;
 
+    // "password" se ignora para no exponer el hash en las respuestas JSON
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler", "password" })
     @ManyToOne
     @JoinColumn(name = "idUsuario")
     private Usuario usuario;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne
     @JoinColumn(name = "idMesa")
     private Mesa mesa;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne
     @JoinColumn(name = "idEstadoReserva")
     private DataCatalogo estadoReserva;
 
-    private LocalDate fechaReserva;
+    private LocalDateTime fechaReserva;
 
     private int numeroPersonas;
 }

@@ -54,11 +54,12 @@ public class SecurityConfig   {
         .authorizeHttpRequests(
         		auth -> auth.requestMatchers("/api/auth/**").permitAll()
         					.requestMatchers("/api/dataCatalogo/**").permitAll()
-        					.requestMatchers("/api/ingrediente/**").permitAll()
-        					.requestMatchers("/api/mesa/**").permitAll()
-        					.requestMatchers("/api/mesero/**").permitAll()
-        					.requestMatchers("/api/plato/**").permitAll()
-        					.requestMatchers("/api/reserva/**").permitAll()
+        					.requestMatchers("/url/ingrediente/**").permitAll()
+        					.requestMatchers("/url/mesa/**").permitAll()
+        					.requestMatchers("/url/mesero/**").permitAll()
+        					.requestMatchers("/url/plato/**").permitAll()
+        					.requestMatchers("/url/reserva/**").permitAll()
+        					.requestMatchers("/api/util/**").permitAll()
         					.requestMatchers("/api/usuario/**").permitAll()
         .anyRequest()
         .authenticated());
